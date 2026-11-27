@@ -1,21 +1,81 @@
-# PDNS research prototype (new local implementation)
-This is a new standalone demonstrator, not the recovered original code used for the manuscript's earlier experiments. It uses a bundled synthetic sample image, an HTTP download endpoint, in-memory event logging and a browser owner feed. No Facebook API, real user data, authentication, or production privacy safeguards are implemented. Run on localhost only.
+# PDNS Research Prototype
 
-## Setup
-Install Python 3.10+ and run these commands in a terminal in this folder:
-```
+Photo Download Notification System (PDNS): A standalone research prototype for post-download privacy transparency in social media.
+
+## Prototype Overview
+
+The prototype implements an HTTP download endpoint, event logging, and browser-based owner notifications. It operates locally and does not integrate with Facebook APIs.
+
+## Experimental Results
+
+A browser-level notification latency experiment was conducted using 30 trials.
+
+| Metric | Result |
+|---|---:|
+| Total trials | 30 |
+| Successful trials | 30 |
+| Failed trials | 0 |
+| Observed success rate | 100% |
+| Mean latency | 138.54 ms |
+| Median latency | 120.15 ms |
+| Minimum latency | 9.80 ms |
+| Maximum latency | 280.80 ms |
+| Standard deviation | 88.32 ms |
+| Polling interval | 250 ms |
+
+## Experimental Environment
+
+- Operating system: Windows 10
+- Python: 3.12.10
+- Chromium: 143.0.7499.4
+- Playwright: 1.57.0
+- Testing environment: Localhost
+
+## Installation and Reproduction
+
+Install Python 3.10 or later and execute:
+
+```bash
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 python smoke_test.py
 python latency_test.py --trials 30
 ```
-If a system Chromium is installed the test uses it; optionally specify `--chromium /path/to/chromium`. Results are written to `results/latency.csv` and `results/summary.json`. Failed trials are retained. The metric is elapsed browser click to the second animation frame after the owner feed inserts the matching notification, using same-host browser epoch timestamps. This is a browser rendering opportunity proxy, not verified human-visible display, OS push notification latency, or Facebook performance. Polling interval is 250 ms. Report failures and environment alongside results.
 
-## Manual demo
-Run `python app.py`, open http://127.0.0.1:8765/owner and http://127.0.0.1:8765/viewer in two browser windows, then click Download in the viewer.
+New experimental results are generated in the results directory.
 
-## Validation status
-The browser benchmark could not be run to completion in the authoring environment: Chromium blocked navigation to localhost (ERR_BLOCKED_BY_ADMINISTRATOR). No browser latency data are supplied. Run the test on your own computer before reporting any results. Do not substitute results from this new implementation for the original prototype without clearly distinguishing versions.
+## Experimental Data
 
-## GitHub
-Create a repository, review the code and upload these files. Do not upload personal survey records or secrets. Cite the actual repository URL and commit after publication. No repository has been created by this package.
+The recorded experimental files are publicly available:
+
+- [Raw latency data](latency.csv)
+- [Experimental summary](summary.json)
+
+## Manual Demonstration
+
+Run:
+
+```bash
+python app.py
+```
+
+Open the following URLs in separate browser windows:
+
+- Owner: http://127.0.0.1:8765/owner
+- Viewer: http://127.0.0.1:8765/viewer
+
+Click Download in the viewer interface to generate a notification event.
+
+## Measurement and Limitations
+
+Latency was measured from the browser download click to the second requestAnimationFrame following notification insertion into the owner's DOM.
+
+This measurement represents a browser rendering opportunity proxy rather than confirmed human-visible notification latency.
+
+The experiment was conducted on localhost. It does not establish Facebook integration, production-scale performance, or universal download detection.
+
+## Research Transparency
+
+The prototype code and experimental scripts were developed with AI assistance. The recorded latency experiment was executed by the author.
+
+This repository contains the new standalone implementation and its recorded experimental results, not the original source code of the earlier HTTP benchmark.
