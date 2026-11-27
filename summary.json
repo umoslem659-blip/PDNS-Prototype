@@ -1,0 +1,16 @@
+{
+  "trials": 30,
+  "successful": 30,
+  "failed": 0,
+  "poll_delay_ms": 250,
+  "browser": "143.0.7499.4",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10",
+  "clock": "browser performance.timeOrigin + performance.now; same host",
+  "endpoint": "second requestAnimationFrame after owner DOM insertion (paint opportunity proxy)",
+  "mean_ms": 138.53666666666666,
+  "median_ms": 120.15,
+  "min_ms": 9.8,
+  "max_ms": 280.8,
+  "sd_ms": 88.32146411257293
+}
