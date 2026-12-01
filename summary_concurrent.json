@@ -1,0 +1,53 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "scope": "HTTP download responses and server event feed, not browser rendering",
+  "listen_backlog": 128,
+  "groups": {
+    "1": {
+      "requests": 20,
+      "http_success": 20,
+      "missing_events": 0,
+      "duplicate_events": 0,
+      "unexpected_events": 0,
+      "mean_http_ms": 1.5517698999929053,
+      "throughput_success_per_s": 618.6198448913689
+    },
+    "5": {
+      "requests": 100,
+      "http_success": 100,
+      "missing_events": 0,
+      "duplicate_events": 0,
+      "unexpected_events": 0,
+      "mean_http_ms": 2.5835040400033904,
+      "throughput_success_per_s": 1335.3543119649241
+    },
+    "10": {
+      "requests": 200,
+      "http_success": 200,
+      "missing_events": 0,
+      "duplicate_events": 0,
+      "unexpected_events": 0,
+      "mean_http_ms": 4.623285879994228,
+      "throughput_success_per_s": 1361.1610088142245
+    },
+    "20": {
+      "requests": 400,
+      "http_success": 400,
+      "missing_events": 0,
+      "duplicate_events": 0,
+      "unexpected_events": 0,
+      "mean_http_ms": 7.404892412503727,
+      "throughput_success_per_s": 1592.1162542587365
+    },
+    "50": {
+      "requests": 1000,
+      "http_success": 1000,
+      "missing_events": 0,
+      "duplicate_events": 0,
+      "unexpected_events": 0,
+      "mean_http_ms": 20.74383826099779,
+      "throughput_success_per_s": 1412.979732142596
+    }
+  }
+}
