@@ -1,81 +1,119 @@
-# PDNS Research Prototype
+# Photo Download Notification System (PDNS)
 
-Photo Download Notification System (PDNS): A standalone research prototype for post-download privacy transparency in social media.
+## Research Overview
 
-## Prototype Overview
+This repository accompanies the research paper entitled **Closing the Post-Download Privacy Gap in Social Media: Design and User Evaluation of a Photo Download Notification System**.
 
-The prototype implements an HTTP download endpoint, event logging, and browser-based owner notifications. It operates locally and does not integrate with Facebook APIs.
+Author: Md Moslem Uddin  
+Affiliation: Northern University Bangladesh
 
-## Experimental Results
+PDNS proposes a notification architecture designed to improve post-download transparency in social media. The standalone prototype demonstrates download-request detection, server-side event recording, and owner-facing notification presentation.
 
-A browser-level notification latency experiment was conducted using 30 trials.
+## Research Components
 
-| Metric | Result |
-|---|---:|
-| Total trials | 30 |
-| Successful trials | 30 |
-| Failed trials | 0 |
-| Observed success rate | 100% |
-| Mean latency | 138.54 ms |
-| Median latency | 120.15 ms |
-| Minimum latency | 9.80 ms |
-| Maximum latency | 280.80 ms |
-| Standard deviation | 88.32 ms |
-| Polling interval | 250 ms |
+- Survey of 200 Facebook users in Bangladesh
+- Initial evaluation of 30 browser trials
+- Expanded evaluation of 500 browser trials
+- Concurrent workload evaluation involving 1,720 HTTP requests
+- Four polling configurations
+- Five concurrency configurations
 
-## Experimental Environment
+## Survey Findings
 
-- Operating system: Windows 10
-- Python: 3.12.10
-- Chromium: 143.0.7499.4
-- Playwright: 1.57.0
-- Testing environment: Localhost
+- Reported photo misuse exposure: 72.5%
+- Strong support for download notifications: 86.5%
+- None of the exploratory statistical tests reached statistical significance.
 
-## Installation and Reproduction
+The survey measures reported experiences and stated preferences rather than verified victimization or actual adoption.
 
-Install Python 3.10 or later and execute:
+## Browser Latency Evaluation
 
-```bash
-python -m pip install -r requirements.txt
-python -m playwright install chromium
-python smoke_test.py
-python latency_test.py --trials 30
-```
+| Polling interval (ms) | Trials | Mean latency (ms) | P95 latency (ms) |
+|---:|---:|---:|---:|
+| 100 | 125 | 75.14 | 128.78 |
+| 250 | 125 | 147.87 | 277.98 |
+| 500 | 125 | 269.13 | 529.88 |
+| 1000 | 125 | 521.23 | 1010.96 |
 
-New experimental results are generated in the results directory.
+- Total trials: 500
+- Successful trials: 500
+- Observed success rate: 100%
+- Missing notifications: 0
+- Duplicate notifications: 0
+- Overall mean latency: 253.34 ms
 
-## Experimental Data
+Latency represents the interval from the download click to a browser rendering opportunity following notification insertion.
 
-The recorded experimental files are publicly available:
+## Concurrent Workload Evaluation
 
-- [Raw latency data](latency.csv)
-- [Experimental summary](summary.json)
+| Concurrent clients | HTTP requests | Mean HTTP latency (ms) |
+|---:|---:|---:|
+| 1 | 20 | 1.55 |
+| 5 | 100 | 2.58 |
+| 10 | 200 | 4.62 |
+| 20 | 400 | 7.40 |
+| 50 | 1000 | 20.74 |
 
-## Manual Demonstration
+- Total HTTP requests: 1,720
+- Successful requests: 1,720
+- Missing server events: 0
+- Duplicate server events: 0
 
-Run:
+HTTP response latency is distinct from browser notification-rendering latency.
 
-```bash
-python app.py
-```
+## Repository Contents
 
-Open the following URLs in separate browser windows:
+| File | Description |
+|---|---|
+| app.py | Standalone PDNS prototype |
+| latency_test.py | Original browser experiment |
+| latency.csv | Original 30-trial results |
+| summary.json | Original experimental summary |
+| experiment_500.py | Expanded browser experiment |
+| RUN_500.bat | Windows browser experiment runner |
+| EXPERIMENT_500.md | Expanded experiment documentation |
+| latency_500.csv | Raw results of 500 browser trials |
+| summary_500.json | Expanded statistical summary |
+| concurrent_test.py | Concurrent HTTP workload experiment |
+| RUN_CONCURRENT.bat | Windows concurrent experiment runner |
+| requests.csv | Request-level concurrent results |
+| batches.csv | Batch-level concurrent results |
+| summary_concurrent.json | Concurrent experiment summary |
+| QUESTIONNAIRE.md | Documented 14-item survey questionnaire |
 
-- Owner: http://127.0.0.1:8765/owner
-- Viewer: http://127.0.0.1:8765/viewer
+## Experimental Reproduction
 
-Click Download in the viewer interface to generate a notification event.
+For the expanded browser experiment on Windows, execute `RUN_500.bat`.
 
-## Measurement and Limitations
+For the concurrent HTTP workload experiment on Windows, execute `RUN_CONCURRENT.bat`.
 
-Latency was measured from the browser download click to the second requestAnimationFrame following notification insertion into the owner's DOM.
+Python and the required dependencies must be installed. Repeated experiments may produce different latency measurements depending on hardware, operating system, browser configuration, and system load.
 
-This measurement represents a browser rendering opportunity proxy rather than confirmed human-visible notification latency.
+## Experimental Environments
 
-The experiment was conducted on localhost. It does not establish Facebook integration, production-scale performance, or universal download detection.
+The browser evaluation was conducted on Windows 10 using Python 3.12.10 and Chromium 143.0.7499.4.
+
+The concurrent HTTP evaluation was conducted in a controlled Linux localhost environment using Python 3.13.5.
+
+## Limitations
+
+- Native Facebook integration has not been validated.
+- The prototype records observable download requests, not confirmed file saves.
+- Screenshots, browser caching, and off-platform redistribution are outside the demonstrated scope.
+- Localhost experiments do not establish production-scale reliability.
+- Observed success rates should not be interpreted as guarantees of future performance.
+- Institutional ethics clearance remains unverified.
 
 ## Research Transparency
 
-The prototype code and experimental scripts were developed with AI assistance. The recorded latency experiment was executed by the author.
+Experimental scripts, recorded measurements, statistical summaries, and the documented survey questionnaire are provided to support reproducibility and transparency. Individual participant responses and personal information are not included.
 
-This repository contains the new standalone implementation and its recorded experimental results, not the original source code of the earlier HTTP benchmark.
+## AI Disclosure
+
+AI tools assisted with manuscript preparation, statistical analysis, prototype development, experimental scripts, and documentation. The author is responsible for reviewing and verifying the research materials and reported findings.
+
+## Contact
+
+Md Moslem Uddin  
+Northern University Bangladesh  
+Email: umoslem659@gmail.com
