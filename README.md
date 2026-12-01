@@ -116,4 +116,39 @@ AI tools assisted with manuscript preparation, statistical analysis, prototype d
 
 Md Moslem Uddin  
 Northern University Bangladesh  
-Email: umoslem659@gmail.com
+Email: umoslem659@gmail.com 
+## Author-Run Windows Workload Validation
+
+An additional workload experiment was independently executed by the author on 2 December 2026 using Windows 10 and Python 3.12.10.
+
+The evaluation comprised 1,720 HTTP requests across five client configurations, with 20 batches per configuration.
+
+| Clients | Requests | Successful | Success Rate (%) | Mean HTTP Latency (ms) |
+|---:|---:|---:|---:|---:|
+| 1 | 20 | 20 | 100 | 13.97 |
+| 5 | 100 | 100 | 100 | 5.39 |
+| 10 | 200 | 200 | 100 | 57.92 |
+| 20 | 400 | 400 | 100 | 317.02 |
+| 50 | 1000 | 849 | 84.9 | 500.40 |
+
+### Overall Windows Results
+
+- Total requests: 1,720
+- Successful requests: 1,569
+- Failed requests: 151
+- Overall observed success rate: 91.22%
+- Missing server events: 151
+- Duplicate server events: 0
+- Unexpected server events: 0
+
+Mean HTTP latency was calculated from successful requests.
+
+The Windows evaluation achieved complete success through the 20-client configuration but exhibited reduced reliability at 50 clients. Differences between the Linux and Windows measurements cannot be attributed solely to the operating system because hardware, scheduling, and execution conditions were not controlled across environments.
+
+### Windows Experimental Data
+
+- `requests_windows.csv`: Request-level measurements.
+- `batches_windows.csv`: Batch-level measurements.
+- `summary_concurrent_windows.json`: Experimental summary and environment information.
+
+The original AI-assisted Linux experiment and the author-run Windows experiment are retained separately for transparency and reproducibility. These localhost experiments do not establish production-level reliability or native Facebook integration.
